@@ -1,0 +1,7 @@
+[Unit]
+Description=Report stale processes left by Claude Code sessions (report only, never kills)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I -S %h/.claude/hooks/stale_procs.py
+Nice=10
