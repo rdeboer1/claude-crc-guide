@@ -42,7 +42,7 @@ PASS = {
     'find_project': "find /groups/mypi/user/me/project -maxdepth 3 -name readme | head",
     'find_dot': "find . -name '*.azr' -newer 12C+a.azr",
     'find_groups_timeout': "timeout 60 find /groups/mypi -maxdepth 2 -name x4i",
-    'find_tmp': "find /tmp/claude-110251 -name '*.output' -mmin -60",
+    'find_tmp': "find /tmp/claude-12345 -name '*.output' -mmin -60",
     'ls_root': "ls /; ls -la /groups",
     'du_project': "du -sh /groups/mypi/user/me/project/run1",
     'grep_r_local': "grep -rn 'normgroup' ~/code/src | head",
@@ -62,7 +62,7 @@ PASS = {
                      "n=$(cat ${=L} | grep -c done); [ $n -ge 2 ] && break; done"),
     'guard_ok': "find / -maxdepth 1 -name 'x*'  # guard-ok",
     'diag_awk': ("ps -u $USER -o pid=,args= | awk '/zsh -c/ && (/until/ || /while true/)' | cut -c1-30"),
-    'qsub': ("export KRB5CCNAME=FILE:/tmp/krb5cc_110251_XTTMni; qsub -terse -o trial157.log -j y run_crc_trial157"),
+    'qsub': ("export KRB5CCNAME=FILE:/tmp/krb5cc_12345_AbCdEf; qsub -terse -o trial157.log -j y run_crc_trial157"),
     'write_watch_script': ("cat > watch_105.sh <<'EOF'\n#!/bin/bash\nL=\"a.log b.log\"\nwhile true; do sleep 300; "
                            "cat $L | grep -c done; done\nEOF\nchmod +x watch_105.sh"),
     'find_opt_local': "find /opt /usr/share/modulefiles -maxdepth 7 -name '3.12*'",
